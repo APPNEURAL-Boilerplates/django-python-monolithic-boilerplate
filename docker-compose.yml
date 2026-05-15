@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    container_name: django-monolithic-api
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: django-insecure-docker-dev-key
+      DEBUG: "True"
+      ALLOWED_HOSTS: "*"
+      LOG_LEVEL: info
+    volumes:
+      - .:/app
